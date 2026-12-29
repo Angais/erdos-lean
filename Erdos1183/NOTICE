@@ -1,0 +1,44 @@
+Erdős Problem #1183, an improved certified lower bound for monochromatic sublattices.
+Adapted in December 2026 for Angaisb_ with assistance from OpenAI Codex (GPT-6).
+
+This directory includes work from Nicolas Fernando Martini, "Erdős Problem #1183:
+Union/Intersection-Closed Families with Prescribed Member Sizes", version 0.2.0,
+https://github.com/rolottr/erdos-1183-sublattice-bounds/tree/a1c81ca81ad44fcfa26f567f0010a88f257502d1
+distributed under the Apache License, Version 2.0. The source notice follows below.
+See individual files for changes. This distribution uses Lean and Mathlib v4.36.0.
+This adaptation uses the lower-bound argument. It adds a construction with two
+distinguished blocks, accounts for merges in the stopping rule, splits a terminal
+chain between the two colours, and certifies the new coefficient 7/11 by an
+independent finite calculation. It also proves a simultaneous prescribed-size
+result in a single colour.
+
+The following is the original NOTICE file, describing the upstream project only.
+
+Erdős Problem #1183 — union/intersection-closed families, the maximal-antichain upper bound and the
+uniform lower bound `f(n) ≥ 611n/1000 − O(1)` (Lean 4 / Mathlib formalization, version 0.2.0).
+
+This repository restates, word for word, the definitions IsMonochromatic, f and F from
+FormalConjectures/ErdosProblems/1183.lean of google-deepmind/formal-conjectures
+(commit 064100a8918e62900d24066f9c66a6976d8366bb, Apache-2.0, Copyright 2026 The Formal
+Conjectures Authors). The vendored copy upstream/UPSTREAM_1183.lean keeps its copyright and
+licence header; see upstream/UPSTREAM_COMMIT.txt and upstream/UPSTREAM_PATH.txt.
+
+Mathlib (leanprover-community/mathlib4, Apache-2.0) is used as a lake dependency at the pinned
+revision recorded in lake-manifest.json.
+
+Erdős Problem #1183 is due to Paul Erdős; the problem statement is catalogued at
+https://www.erdosproblems.com/1183 and https://www.erdosproblems.ai/ .
+
+Credit for the rank-word framework. The lower bound of this repository is built on the framework of
+Ali Uyar (ORCID 0009-0005-7490-8446): "Rank Words and a Lower Bound for Monochromatic Sublattices",
+15 December 2026, Zenodo, https://doi.org/10.5281/zenodo.25228116;
+https://aliuyar.dev/math/erdos-ulam-1183-monochromatic-sublattices/; Lean 4.37.0 sources at
+https://github.com/aliuyar1234/verified-discrete-frontiers/tree/main/results/206-erdos-ulam-1183.
+That work proves `f(n) ≥ 53n/88 − O(1)`. What is taken from it is the mathematics: the reduction to
+binary rank words, the three constructions for single colours (called `chain`, `join` and `double`
+here), and the plan of a finite prefix-tree certificate transferred to arbitrary colourings by a
+Ramsey argument. No file of that repository is copied, ported or imported: every line of Lean in
+this repository was written for it, the certificate tree (at the paired ratio 611/500 instead of
+6/5), its 574-module kernel verification, the rounds lemma with its merge accounting and the
+instantiation of the bound are new here. The same recipe system reproduces that work's figure of
+21,616 terminal prefixes at the paired ratio 6/5.

@@ -1,0 +1,9 @@
+/work/
+/.tools/
+/.lake/
+/.artifacts/
+*.olean
+*.ilean
+*.olean.*
+__pycache__/
+.DS_Store
