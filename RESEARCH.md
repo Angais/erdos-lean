@@ -6,7 +6,7 @@ This record distinguishes the scope of each Lean theorem from unresolved parts o
 
 ### [19 · Erdős–Faber–Lovász](notes/19/)
 
-[Beltran's finite check](https://erdosproblemaday.com/submission/4dsd3b) motivated a proof without a cutoff on the order. Giving every translation orbit its own colors can use too many. Pairing projective-plane orbits and fitting a matching into the existing colors removes the excess. This allows arbitrary two-point lines. The large lines still have an abelian translation hypothesis. A further step would be to relax symmetry separately for each line size.
+[Beltran's finite check](https://erdosproblemaday.com/submission/4dsd3b) motivated a proof without a cutoff on the order. Giving every translation orbit its own colors can use too many. Pairing projective-plane orbits and fitting a matching into the existing colors removes the excess. Combining the families in decreasing order of line size lets each size use its own abelian group and labeling. Two-point lines are arbitrary. Removing the symmetry requirement for the larger lines remains open in this approach.
 
 ### [295 · Egyptian fractions](notes/295/)
 
@@ -22,6 +22,12 @@ The finite formula handles every bounded range but the denominator cutoff grows 
 
 The Fano-plane product in [Aglave et al.](https://arxiv.org/abs/1602.00218) shortens a designated factor. Allowing that choice to depend on the three local witnesses improves the counts. At ranks 14 and 16 we also choose according to two line indices. A separate calculation expanded each product and checked all 158 signature triples. The resulting nine upper bounds do not determine exact minima. A natural next step is to optimize the choices jointly across lines.
 
+### [789 · Separating subsets](notes/789/)
+
+The [43-term](https://erdosproblemaday.com/day/789-h28-h29-equal-5) and [59-term](https://erdosproblemaday.com/submission/jd5mks) obstructions already give upper bounds. To match them we reduced to strong subsets in a single odd residue class modulo four. Nine elements there guarantee six, and twelve guarantee seven. The second implication uses a checked tree of linear equalities and inequalities, with no bound on the magnitude of the elements. The resulting exact intervals are $36$ through $43$ and $58$ through $59$.
+
+Separately, a search starting from the 74-term example of backlands420 gave a [78-term example](notes/789/NINE.md). A direct subset-sum calculation counted 13,992 separating eight-subsets and no separating nine-subsets. Lean proves the existence of an eight-subset and the obstruction for nine. This gives an upper bound for the universal threshold at 78. Its exact value and the asymptotic question remain open here.
+
 ### [792 · Sum-free subsets](notes/792/)
 
 The signed examples improve the ratio of [Martini's finite 26-element block](https://erdosproblemaday.com/submission/sfuhwg). Each of the five examples is saturated. Adding any new nonzero integer permits a larger sum-free subset. The exact maxima concern those examples. The universal guarantee at each of their five sizes still has two possible values. Resolving either value at 45 requires a different host or a uniform lower bound.
@@ -33,6 +39,12 @@ The [one-set argument of Plasma AI](https://erdosproblems.ai/wiki/research/erdos
 ### [959 · Distance multiplicities](notes/959/)
 
 Maximizing the number of unit pairs can also create many equal non-unit distances. We used algebraic models trading one quantity against the other. The 13-point example improves the lower end of [Beltran's interval](https://erdosproblemaday.com/submission/xdg8m9) from 23 to 24. Rational intervals and polynomial identities replace approximate matches. Closing the remaining gap to the reported upper bound 28 needs either better configurations or obstructions.
+
+### [1011 · Triangle thresholds](notes/1011/)
+
+[Henriksson](https://zenodo.org/records/24974410/files/Erdos-1011-triangle-thresholds.pdf) and [Davis and OpenAI Codex](https://itsdavis.com/solved-conjectures/results/erdos-1011/proof/) already give finite formulas for every order. We asked what data are sufficient to recover the entire sequence for fixed $r$. In the main case, deleting two color classes leaves a core of chromatic number exactly $r-2$. Its colorings give joint obstructions on the two deleted sides. Keeping a minimal pair of label families and accounting for imbalance between the sides gives a numerical score for each feasible row.
+
+From an explicit quadratic cutoff in the minimum core order, only two adjacent core orders are needed. Solving each score inequality for the first order at which it holds gives a bounded list of integers for future queries. The [formal theorem](Erdos1011/Answer.lean) covers every $r,n$. We do not claim a new evaluation of the general coefficients, an efficient way to generate the data, or priority for an all-order algorithm.
 
 ### [1085 · Unit distances](notes/1085/)
 

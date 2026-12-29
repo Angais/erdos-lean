@@ -2,10 +2,13 @@ import ErdosNotes.P19
 import ErdosNotes.P295Bounds
 import ErdosNotes.P312
 import ErdosNotes.P629
+import ErdosNotes.P789
+import ErdosNotes.P789.Exact
 import ErdosNotes.P792Powers
 import ErdosNotes.P864Asympt
 import ErdosNotes.P864Steps
 import Erdos959
+import Erdos1011
 import Erdos1085
 import ErdosNotes.P1087
 import Erdos1183

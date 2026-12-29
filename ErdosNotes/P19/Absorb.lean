@@ -96,18 +96,17 @@ end Absorb
 
 open Absorb
 
-/-- The extra graph color from Vizing's theorem is a matching. Each
-edge in this matching can independently use a color absent from all
-old lines through its two endpoints. -/
-theorem absorb_graph [Finite X] (H E : Set (Set X)) {k d : ℕ} (hc : Colorable H k)
-    (hl : Linear E) (he : ∀ e ∈ E, Nat.card e = 2) (hd : ∀ x, Nat.card (star E x) ≤ d)
-    (hmiss : ∀ e ∈ E, ∀ x ∈ e, ∀ y ∈ e, x ≠ y →
-      Nat.card (star H x) + Nat.card (star H y) < k) :
+/-- A color class of the second family is a matching. If every line of
+that family can choose a color unused on the first family at all its
+points, one color can be removed from the sum of the palette sizes. -/
+theorem absorb_matching (H E : Set (Set X)) {k d : ℕ}
+    (c : H → Fin k) (hc : ∀ a b : H, ∀ x : X,
+      x ∈ a.val → x ∈ b.val → c a = c b → a = b)
+    (g : E → Fin (d+1)) (hg : ∀ x, Set.InjOn g (star E x))
+    (hfree : ∀ e : E, ∃ i : Fin k, ∀ l : H, ∀ x ∈ e.val, x ∈ l.val → c l ≠ i) :
     Colorable (H ∪ E) (k+d) := by
   classical
-  obtain ⟨c,hc⟩ := hc
-  obtain ⟨g,hg⟩ := simple_graph E hl he hd
-  choose r hr using fun e : E => reserve c e.val (he _ e.property) (hmiss _ e.property)
+  choose r hr using hfree
   let f (e : E) : Fin k ⊕ Fin d :=
     if h : (g e).val < d then .inr ⟨(g e).val,h⟩ else .inl (r e)
   have graph (x : X) (a b : E) (ha : x ∈ a.val) (hb : x ∈ b.val)
@@ -138,6 +137,20 @@ theorem absorb_graph [Finite X] (H E : Set (Set X)) {k d : ℕ} (hc : Colorable 
   · exact (cross x ⟨b.val,hb⟩ ⟨a.val,a.property.resolve_left ha⟩ hxb hxa eq.symm).elim
   exact Subtype.ext (congrArg (fun z : E => z.val)
     (graph x ⟨a.val,a.property.resolve_left ha⟩ ⟨b.val,b.property.resolve_left hb⟩ hxa hxb eq))
+
+/-- The extra graph color from Vizing's theorem is a matching. Each
+edge in this matching can independently use a color absent from all
+old lines through its two endpoints. -/
+theorem absorb_graph [Finite X] (H E : Set (Set X)) {k d : ℕ} (hc : Colorable H k)
+    (hl : Linear E) (he : ∀ e ∈ E, Nat.card e = 2) (hd : ∀ x, Nat.card (star E x) ≤ d)
+    (hmiss : ∀ e ∈ E, ∀ x ∈ e, ∀ y ∈ e, x ≠ y →
+      Nat.card (star H x) + Nat.card (star H y) < k) :
+    Colorable (H ∪ E) (k+d) := by
+  classical
+  obtain ⟨c,hc⟩ := hc
+  obtain ⟨g,hg⟩ := simple_graph E hl he hd
+  exact absorb_matching H E c hc g hg
+    (fun e => reserve c e.val (he _ e.property) (hmiss _ e.property))
 
 #print axioms Erdos19.absorb_graph
 

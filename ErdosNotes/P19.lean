@@ -1,16 +1,14 @@
 import ErdosNotes.P19.Savings
-import ErdosNotes.P19.Absorb
-import ErdosNotes.P19.Bridge
+import ErdosNotes.P19.BySize
 
 /-!
 # Erdős–Faber–Lovász for finite abelian translation families
 
-When all lines of size at least three are translation-invariant, the
-bound is one more than the maximum degree in the point graph. For the
-clique problem, symmetry just on vertices belonging to at least three
-cliques suffices. The cyclic corollaries require a single shift.
-
-See `notes/19/README.md` for the argument and its scope.
+For every k ≥ 3 the lines of size k may use a different abelian group
+structure on the points. The resulting bound is one more than the maximum
+degree of the point graph. For the clique problem this means that each
+vertex multiplicity ≥ 3 can have its own symmetry on the clique indices.
+The common cyclic case needs just one shift.
 -/
 
 set_option autoImplicit false
@@ -73,6 +71,8 @@ theorem erdos19_cyclic [NeZero n] (σ : Equiv.Perm V)
 
 end EFLConfig
 
+#print axioms Erdos19.berge_furedi_abelian_by_size
+#print axioms Erdos19.EFLConfig.erdos19_by_size
 #print axioms Erdos19.berge_furedi
 #print axioms Erdos19.berge_furedi_partial
 #print axioms Erdos19.EFLConfig.erdos19_abelian_partial

@@ -1,0 +1,342 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=24mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,xcolor,hyperref}
+\definecolor{ink}{HTML}{143B50}
+\definecolor{accent}{HTML}{006869}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,pdfauthor={Angaisb\_},pdftitle={Triangle thresholds from cores with two fewer colors}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.56em plus .06em minus .09em}
+\setlength{\emergencystretch}{1.7em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\linespread{1.060}
+\raggedbottom
+\newcommand{\sect}[2]{\clearpage\pdfbookmark[1]{#2}{s#1}{\normalsize\sffamily\bfseries\color{ink}\fontsize{18pt}{22pt}\selectfont #1.\quad #2\par}\vspace{4pt}}
+\newcommand{\subt}[1]{\par\vspace{5pt}{\normalsize\sffamily\bfseries\color{accent}\large #1\par}\nopagebreak}
+\newcommand{\src}[2]{\href{https://github.com/Angais/erdos-lean/blob/main/Erdos1011/#1.lean}{\texttt{#2}}}
+\newcommand{\lean}[1]{\vfill\noindent{\small\sffamily\color{ink}Lean\enspace #1\par}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\dif}{\setminus}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\st}{\mathcal I}
+\newcommand{\Dav}{\href{https://itsdavis.com/solved-conjectures/results/erdos-1011/proof/}{Davis and OpenAI Codex}}
+\newcommand{\hen}{\href{https://zenodo.org/records/24974410/files/Erdos-1011-triangle-thresholds.pdf}{Henriksson}}
+\newcommand{\koch}{\href{https://zenodo.org/records/25136618/files/Koch-1011.pdf}{Koch}}
+\begin{document}
+\fontsize{10.95pt}{15.75pt}\selectfont
+\pdfbookmark[1]{Results and scope}{s1}
+{\normalsize\sffamily\bfseries\color{ink}\fontsize{24pt}{28pt}\selectfont Triangle thresholds from cores\\with two fewer colors\par}
+\vspace{3pt}
+{\normalsize\sffamily\small Angaisb\_ \quad\textperiodcentered\quad 29 December 2026 \quad\textperiodcentered\quad
+\href{https://erdosproblemaday.com/problem/1011}{Erdős Problem 1011}\par}
+\vspace{8pt}
+
+Let $f_r(n)$ be the least nonnegative integer $q$ such that every $n$-vertex graph of chromatic number at least $r$ with at least $q$ edges contains a triangle. We give an exact finite expression for all $r,n\in\NN$, proved in Lean. In the main range the only graphs enumerated as cores have chromatic number \emph{exactly} $r-2$. After two explicit cutoffs, the enumeration simplifies further.
+
+\subt{1.\quad Results}
+
+All graphs are finite, simple and undirected. Write $T(u)=\lfloor u^2/4\rfloor$ for $u\ge0$. For $r\ge3$, let $k=r-2$ and let $h$ be the least order supporting a triangle-free graph of chromatic number at least $k$. Set
+\[
+        d=h+1,\qquad N=6d^2-7d+12.
+\]
+\textbf{Theorem A.} Use the construction in Sections 2 and 3. Then $f_r(n)$ is the maximum of zero and the active scores
+\[
+        1+T(n-s)+c-T\bigl(\max(0,z-n)\bigr).                    \tag{1}
+\]
+The following restrictions suffice. Here $m$ is the core order. A label specifies the neighbors in the core of one added vertex.
+
+\begin{center}\renewcommand{\arraystretch}{1.32}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\hline
+\textbf{Order} & \textbf{Core orders needed} & \textbf{Extra labels}\\ \hline
+All $n$ & $h\le m\le\min(7d,\lfloor kn/r\rfloor)$ & Disjoint pair\\
+$n\ge11d$ & $h\le m\le\lfloor8d/3\rfloor$ with (8) & Both empty\\
+$n\ge N$ & $m\in\{h,d\}$ & Both empty\\ \hline
+\end{tabular*}
+\end{center}
+
+\textbf{Theorem B.} For fixed $r\ge3$, two arrays and one numerical row suffice for every order. The first array has $N$ entries. Each position in the second array fits in $2d+4$ bits. If the eventual shift is $d$, there are at most $d^2+2(d-1)(d-2)+1$ positions. Section 9 gives the bound for shift $h$, which can be exponential. The entries come from a direct integer inverse.
+
+\subt{Scope}
+
+Earlier all-order formulas appear in \hen{} and in work by \Dav{}. The contributions here include the simultaneous restrictions in Theorem A, a joint minimality test on two families, the inverse in Theorem B and a formal proof for all parameters. Enumeration can be very expensive. General numerical evaluations of the eventual coefficients remain open.
+
+\lean{\src{Answer}{description\_threshold} \quad \src{Main}{erdos\_1011} \quad \src{Storage}{level\_bits}}
+
+\sect{2}{A joint test for the two families}
+
+First settle small parameters. If $n<r$, the answer is zero. For $r\le2$ and $n\ge r$ it is $T(n)+1$ by Mantel's theorem, with the empty graph assigned chromatic number zero. For $r=3$ we also formalize the classical value, zero below order five and $T(n-1)+2$ thereafter.
+
+For the general rule take $r\ge3$. At each permitted order $m$ enumerate the triangle-free graphs $F$ on $[m]$ with $\chi(F)=k$. Let $\st$ be the family of independent subsets of $V(F)$, including the empty set. Choose two families $X,Y\subseteq\st$. They describe a base graph on
+\[
+                        w=m+|X|+|Y|
+\]
+vertices. Add one vertex for each label on each side. Its neighbors in $F$ are exactly the members of the label. Each side is independent. Join an opposite pair $A,B$ precisely when $A\cap B=\varnothing$. These rules exclude triangles. The edge count of the base is
+\[
+ e=e(F)+\sum_{A\in X}|A|+\sum_{B\in Y}|B|
+       +\#\{(A,B)\in X\times Y:A\cap B=\varnothing\}.             \tag{2}
+\]
+
+\subt{A hypergraph on two copies of the independent sets}
+
+For each proper coloring $f:V(F)\to[k+1]$ and each choice of subfamilies $U_i\subseteq 2^{V(F)}$, one per color, make a single exclusion set. It consists of the labels on either side that fail their respective tests below.
+\[
+\begin{aligned}
+ \text{Left } A\text{ passes} &\iff
+   \exists i\notin f(A)\text{ with } A\in U_i,\\
+ \text{Right } B\text{ passes} &\iff
+   \exists i\notin f(B)\text{ with } A\cap B\ne\varnothing
+       \text{ for every } A\in U_i.
+\end{aligned}
+\]
+Keep the inclusion-minimal transversals of these exclusion sets. Thus the tagged union of $X$ and $Y$ must meet every exclusion set, and deleting any one tagged label must break that property.
+
+\textbf{Why the test works.} If a coloring of the base uses at most $k+1$ colors, use its left color classes for $U_i$. Every chosen label passes, so the pair misses an exclusion set. Conversely, when every chosen label passes for a fixed choice, assign each label any witnessing color. Opposite labels of the same color intersect, so their vertices are nonadjacent. This is a proper coloring of the base. The core itself uses $k$ colors and one fresh color on each side always works. Thus a hitting pair gives chromatic number exactly $r$.
+
+A valid test may assign one eligible color to each left label and then check the right labels independently. It uses no graph on $n$ vertices. Unlike two separate rainbow tests on $k$-colorings, it checks that the two sides work together. Section 3 explains why inclusion-minimal pairs suffice.
+
+\lean{\src{Blocking}{hits\_iff} \quad \src{Blocking}{minimal\_hit\_exists} \quad \src{Code}{single\_iff} \quad \src{Three}{threshold\_three}}
+
+\sect{3}{Scoring and attaining the maximum}
+
+For a retained pair $X,Y$ choose disjoint labels $U,V\in\st$. They need not occur in the pair. Define the two gains
+\[
+ \begin{aligned}
+ a&=|U|+\#\{B\in Y:B\cap U=\varnothing\},\\
+ b&=|V|+\#\{A\in X:A\cap V=\varnothing\}.
+ \end{aligned}
+\]
+Require $a\ge |Y|$ and $b\ge |X|$. The row $(m,w,e,a,b)$ is active if $w\le n$ and $rm\le kn$. Put
+\[
+ s=w-a-b,\qquad c=e-ab,\qquad z=w+|a-b|=s+2\max(a,b).
+\]
+Here $c$ is signed. Disjointness gives $a+b\le w$, and the gain inequalities give $s\le m$.
+
+\subt{Attainment}
+
+Put $x$ new copies of $U$ on the left and $y$ copies of $V$ on the right, with $x+y=t=n-w$. The base remains present. Because the labels are disjoint, the number of edges becomes
+\[
+          e+ax+by+xy=(b+x)(a+y)+c.                              \tag{3}
+\]
+The product has fixed sum $n-s$ in its factors. Choose $x$ by rounding $(a+t-b)/2$ down and clipping to $[0,t]$. If $|a-b|>t$, the best split has residual imbalance $|a-b|-t$. The loss relative to $T(n-s)$ is exactly $T(\max(0,z-n))$, including odd totals. This proves that (1) is one more than an attainable edge count.
+
+\subt{Why extra copies suffice}
+
+Take a triangle-free graph requiring $r$ colors, partitioned into a core as above and two independent sides. Complete all permissible cross edges. Distinct labels determine the color obstruction, since copies can always take the same color. Thin the two families jointly to a minimal transversal, reserving one copy of each required label.
+
+Fix all vertices on the right. Every unreserved left vertex contributes independently, so give them all a highest-gain left label among the original choices. Now fix the left and repeat on the right. Neither step loses edges, and the reserved base preserves the chromatic lower bound. If the two choices intersect, the mixed term in (3) is absent. Moving all extra vertices to the better side and using the empty label on the unused side cannot lose edges. Replacing a substandard gain by that of the empty label can only help.
+
+Sections 4 and 5 provide the required partition of an edge maximizer at every feasible order. If no graph is feasible, attainment excludes every active row and the maximum is zero.
+
+\lean{\src{Table}{Row.attains} \quad \src{Table}{Row.upper} \quad \src{Curve}{Entry.curve} \quad \src{Threshold}{dominates}}
+\sect{4}{Finding the core}
+
+Call a triangle-free graph with $\chi\ge r$ admissible. Suppose some admissible graph exists at order $n$. We show that an edge maximizer has two nonempty independent sides whose removal leaves an induced subgraph of chromatic number $k$ and order at most both $kn/r$ and $7d$.
+
+\subt{Small orders and the relative bound}
+
+Choose an edge maximizer and, among ties, maximize the degree of a fixed vertex $x$. If $\chi>r$, replacing a vertex $v$ by a twin of a nonneighbor $u$ preserves admissibility. The unchanged graph without $v$ still needs $r$ colors. The edge change is $\deg u-\deg v$, so by symmetry all nonadjacent pairs have equal degrees.
+
+Each neighbor of $x$ must now see every vertex outside $N(x)$. Otherwise a tied replacement would raise the degree at $x$. If there were an edge outside $N(x)$, its endpoint and $x$ would have equal positive degrees. A neighbor of $x$ would complete a triangle. Thus the graph is bipartite, a contradiction. This proves $\chi=r$. Delete the two largest classes of a proper $r$-coloring. Their combined size is at least $2n/r$. The remainder needs exactly $k$ colors, since any cheaper coloring extends by two. This proves both bounds when $n\le7d$.
+
+\subt{A lower comparison for larger orders}
+
+For a graph $W$, its Mycielskian retains the originals, adds one independent shadow per vertex joined to that vertex's original neighbors, and an apex adjacent to the shadows. This preserves triangle-freeness and raises $\chi$ by one. Indeed, recolor each original sharing the apex color with its shadow's color. This removes one color on the originals. The reverse bound follows by copying the original colors onto the shadows and adding a fresh apex color.
+
+Iteration from the empty graph gives $h\le 2^k-1$, so $h$ is found by a bounded test. For a witness $W$ of order $h$, apply the double construction of \Dav{}. The first graph $J$ has $2h+1$ vertices and $3e(W)+h$ edges. Set $a=\lfloor(n-d)/2\rfloor$, $b=n-d-a$. For $n>7d$, take the shadows of $J$ and add $a-2h-1$ more vertices on that side, each adjacent within $J$ to its $h$ first-step shadows. Give the second apex $b-h$ copies in total, each seeing the side of size $a$. The edge count is
+\[
+ 3e(J)+a(b-h)+(a-2h-1)h=ab+9e(W)-2h^2+2h .
+\]
+In particular the maximum edge count $M$ satisfies
+\[
+          n^2+24d\le17+4M+2dn+7d^2 .                           \tag{4}
+\]
+The same comparison works from $n\ge5h+3$.
+
+\lean{\src{Partition}{extremal\_exact\_color} \quad \src{Sharp}{exact\_double\_comparison} \quad \src{Height}{height\_bound}}
+
+\sect{5}{A minimum deletion and the color bound}
+
+In an edge maximizer take disjoint nonempty independent sets $L,R$ of maximum combined size $p+q$. Write $S$ for the remaining $m$ vertices, $F=G[S]$, $E=e(F)$ and $\alpha=\alpha(F)$. The neighborhoods of the endpoints of every edge are disjoint independent sets. Summing degrees at the endpoints and applying Cauchy gives $4M^2/n\le\sum_v\deg(v)^2\le M(n-m)$. As $M>0$,
+\[
+              4M+nm\le n^2,\qquad nm\le2dn+7d^2                 \tag{5}
+\]
+by (4). In particular $m\le3d$ for $n>7d$, and $3m\le8d$ for $n\ge11d$.
+
+\subt{Edge accounting}
+
+Each independent $I\subseteq S$ has at least $|I|$ neighbors on each side. Otherwise exchanging those neighbors for $I$ increases $p+q$. Keep a minimal subset $D\subseteq L$ retaining these inequalities on the left. Each vertex of $D$ lies in the neighborhood of an independent tight set $I$, with $|N_D(I)|=|I|$. The function $u(A)=|N_D(A)|-|A|$ is submodular. Since $A\cap I$ is independent,
+$u(A\cup I)\le u(A)+u(I)-u(A\cap I)\le u(A)$. Taking the union of the tight sets gives $|D|\le m$.
+
+For each vertex of $R$, its neighbors in $S$ are independent. Their neighbors in $D$ supply at least as many missing cross pairs. For each vertex in $L\dif D$, charge its incidences in $S$ to missing pairs with $R$ in the same way. This leaves at most $m\alpha$ incidences. We obtain the estimate of \Dav{}, with the last inequality following from the vertex cover complementary to a maximum independent set in $F$,
+\[
+                 M\le pq+E+m\alpha\le pq+m^2 .                  \tag{6}
+\]
+
+\subt{Why the core has exactly the right chromatic number}
+
+Suppose $n\ge11d$ and $\chi(F)>k$. Removing a maximum independent set from $F$ still leaves a graph needing $k$ colors, so $\alpha\le m+1-d$. With $a=\max(p,q)\ge m$, $b=\min(p,q)$, form the Mycielskian of $F$, enlarge the shadow side by $a-m$ vertices joined in $F$ to that independent set, and give the apex $b$ copies. It is admissible. Hence
+\[
+          ab+3E+(a-m)\alpha\le M\le ab+E+m\alpha .               \tag{7}
+\]
+As $a\ge(n-m)/2$, we get $4E\le(5m-n)\alpha$. In particular $n<5m$, since $E>0$. The contradiction and the remaining intermediate orders are treated on the next page.
+
+\lean{\src{Expansion}{bound\_edges} \quad \src{Phase}{split\_upper} \quad \src{Padded}{padded\_mycielski}}
+
+\sect{6}{The two cutoffs}
+
+Combining (6) and (7) gives $4M\le(n-m)^2+(9m-n)(m+1-d)$. With (4) this implies
+\[
+ 24d+3nm+9md+n\le17+3dn+7d^2+10m^2+9m .
+\]
+Since $11d\le n<5m$ and $9m\le24d$, substituting $n(m-d)\ge11d(m-d)$ gives
+$11d+42md\le17+40d^2+10m^2$. Yet $42md\ge40d^2+10m^2$ for $2d\le m\le8d/3$ by concavity and evaluation at the two endpoints. This contradicts $d\ge2$. Thus $\chi(F)=k$, with the lower bound again by extension. The relative bound follows from $3m\le8d<n$.
+
+\subt{Intermediate orders}
+
+For $7d<n<11d$ choose the graph and split with $p+q$ maximum over \emph{all} edge maximizers, with $p\ge q$. The graph without $L$ must be $(r-1)$-colorable. Otherwise change each vertex of $L$ to see precisely $R$. This preserves admissibility. No vertex of $L$ had degree greater than $q$, since its neighbors in $S$ force at least as many missing pairs with $R$. Thus the new graph still maximizes the edge count. Any one vertex of the nonempty $S$ could now join $L$, contradicting maximum coverage.
+
+Give $L$ a fresh color and delete the two largest color classes. The new core has chromatic number $k$, order at most $kn/r$ and order at most $n-p\le(n+m)/2\le7d$. This proves the first line of Theorem A.
+
+\subt{When empty labels suffice}
+
+At $n\ge11d$ again maximize coverage across edge maximizers. By (4)--(6), a necessary test for the resulting core is
+\[
+ \begin{aligned}
+ nm+24d &\le17+2dn+7d^2,\\
+ 2nm+24d &\le17+2dn+7d^2+5m^2.
+ \end{aligned}\tag{8}
+\]
+In the base of Section 3, $U$ together with the right labels disjoint from $U$ forms an independent set of size $a$. Likewise $V$ and the left labels disjoint from it form one of size $b$. They are disjoint. After adding $x,y$ copies the two sets grow to $a+y,b+x$. The resulting graph still maximizes edges, so $a+b+n-w\le n-m$. This forces $a=|Y|$ and $b=|X|$. Empty labels give the same score. If a side of a split were empty, an independent set of size at least two could be split into two nonempty ones.
+
+If $m=d+t$ with $t\ge1$, then $3t\le5d$ and (8) gives $2nt+24d\le17+7d^2+5(d+t)^2$. Using $(t-1)(12d^2+17-24d-5t)\ge0$ yields $2n\le12d^2-14d+22$. Thus $n\ge N$ forces $h\le m\le d$ and proves Theorem A.
+
+\lean{\src{Seven}{partition\_seven} \quad \src{Linear}{threshold\_linear} \quad \src{TwoSizes}{two\_sizes}}
+\sect{7}{The two coefficients at large orders}
+
+Use only the two-order table with empty extra labels. Each row is determined by $m$, the two side sizes and $e$. Its shift is $s=m$, its correction is $c=e-|X||Y|$ and its balancing point is $z=m+2A$ where $A=\max(|X|,|Y|)$. Its width is $w=m+|X|+|Y|$. For $n\ge N$ the relative test is automatic, so only $w\le n$ is required.
+
+The table is nonempty by (4) and Theorem A. Choose a leading row $D$ by minimizing $m$, maximizing $c$ at that order, then minimizing $A$ among ties. Write $g,C,M_*$ for its order, correction and larger side, respectively. Eventually all rows are active and balanced. Each larger shift then loses at least one increment of $T$, which grows without bound. Hence
+\[
+           f_r(n)=1+T(n-g)+C\quad\text{for all sufficiently large }n.       \tag{9}
+\]
+The two possible shifts $h,d$ are the interval of \Dav{}. The leading row gives both coefficients without any search through the initial orders.
+
+\subt{A graph interpretation independent of the table}
+
+For any admissible graph $H$ and disjoint independent sets $P,Q$, including empty ones, form
+\[
+       s=|V(H)|-|P|-|Q|,\qquad c=e(H)-|P||Q|.
+\]
+For every sufficiently large order, add independent vertices adjacent to $P$ on one side and to $Q$ on the other, making the new sides complete to one another. Disjointness prevents triangles. The product in (3) then gives $f_r(n)\ge1+T(n-s)+c$. Comparing with (9) yields $s\ge g$ and $c\le C$ when $s=g$. The base of $D$ realizes both equalities. Thus $g$ is the least bipartizing deletion size over all admissible graphs, and $C$ is the maximum correction at that size. The estimate (6) at minimum deficit gives $C\le g^2$.
+
+\subt{An exact test for the first permanent order}
+
+In the full table of Section 3, choose a row of least shift and greatest correction at that shift. It gives the same $g,C$ by eventual agreement. Here the full table includes every $m\le7d$, regardless of the query order. Let $B$ be the maximum of that row's $z$, its relative activation order $\lceil rm/k\rceil$ and
+\[
+             g+2\max_E\max(0,c_E-C).
+\]
+Here $E$ runs through the full table. From order $B$ on, every active larger shift loses at least $\lfloor(n-g)/2\rfloor$ against the leading quadratic. The least permanent order is therefore the maximum of $0$ and all $n+1$ with $n<B$ where (9) fails. For small $n$ evaluate $T$ at $\max(0,n-g)$. Section 9 gives a more direct test for $g=d$.
+
+\lean{\src{Attainment}{Leads.coefficients} \quad \src{Coefficients}{Leads.plain\_full} \quad \src{Main}{exact\_stabilization}}
+
+\sect{8}{Inverting a level without scanning orders}
+
+Throughout this section $n\ge N$. Measure the excess over the quadratic with the larger shift,
+\[
+                     u(n)=f_r(n)-1-T(n-d).
+\]
+A two-order row contributes $c-T((z-n)_+)$ if $m=d$, where $a_+=\max(0,a)$. If $m=h$, its contribution is
+\[
+              c+\floor{\frac{n-h}{2}}-T((z-n)_+) .              \tag{10}
+\]
+Both are nondecreasing. New rows can enter the maximum but none leaves. For an integer $v$, let $\tau(v)$ be the least $n\ge N$ with $u(n)\ge v$, using zero if no such order exists.
+
+\subt{An integer inverse}
+
+Write $R(t)=\lfloor\sqrt{4t+3}\rfloor$ for $t\ge0$. This is the largest integer $j\ge0$ satisfying $T(j)\le t$. For each row, use the following candidate order $q$.
+\[
+\begin{array}{ll}
+ m=d,\ v>c & \text{omit this row},\\[3pt]
+ m=d,\ v\le c & q=z-R(c-v),\\[3pt]
+ m=h,\ v\le c+A & q=z+1-R(c+A-v),\\[3pt]
+ m=h,\ v>c+A & q=h+2(v-c).
+\end{array}                                                       \tag{11}
+\]
+The first order contributed by that row is $\max(N,w,q)$. Take the minimum over the non-omitted rows to get $\tau(v)$, or return zero if none remains.
+
+To verify the lower-shift branches, take $n\le z=h+2A$ and put $j=z-n$. The half-increment is $A-\lceil j/2\rceil$. The identity $T(j)+\lceil j/2\rceil=T(j+1)$ turns (10) into $c+A-T(j+1)$. At $n=z$ it equals $c+A$, and thereafter the penalty disappears. This proves both formulas, including the boundary $v=c+A$. In particular
+\[
+          0<\tau(v)\le n \quad\Longleftrightarrow\quad u(n)\ge v.             \tag{12}
+\]
+
+\subt{Why width is needed}
+
+To illustrate the row arithmetic alone, take $r=4$ and orders below $N=45$. The row with $m=3$, sides of sizes $3,5$ and $e=20$ has $w=11$, $z=13$ and $c=5$. Its contribution at order $11$ is $5-T(2)=4$, giving $1+T(8)+4=21$. At $12$ the penalty vanishes and it gives $26$. A row with equal sides first balances at its width, so the penalty can also vanish one order before the row can be built. Taking the maximum with $w$ in the inverse rules out this spurious case.
+
+\lean{\src{Short}{excess\_mono} \quad \src{Inverse}{Entry.first\_iff} \quad \src{Inverse}{start\_iff} \quad \src{Inverse}{start\_isLeast}}
+
+\sect{9}{One numerical row and two arrays}
+
+Let $L=2(d-1)(d-2)$. The double construction gives $u(n)\ge-L$ for $n\ge N$. By $N-11d=6(d-1)(d-2)\ge0$, a minimum deletion of an extremal graph at these orders has size $h$ or $d$, by Section 6. If it has size $d$, (6) gives $u(n)\le d^2$. If it has size $h$, then $g=h$, and Section 7 bounds the correction by $C$. Thus
+\[
+ u(n)\le d^2 \quad\text{or}\quad
+ \left(g=h\ \text{ and }\ u(n)\le C+\floor{\frac{n-h}{2}}\right).            \tag{13}
+\]
+For the leading row $D$ of Section 7 define
+\[
+ B_*=\begin{cases}
+       d^2 & g=d,\\
+       \max(d^2,C+M_*-1) & g=h .
+      \end{cases}
+\]
+If $u(n)>B_*$, (13) forces $g=h$ and $n\ge h+2M_*$. At this order $D$ is active and balanced. Its score attains the upper bound in (13).
+
+\subt{The two arrays}
+
+Store $f_r(0),\ldots,f_r(N-1)$ by Theorem A. In the second array store $\tau(v)$ for each integer $-L\le v\le B_*$. For an order $n\ge N$, let $b(n)$ be the largest stored level with $0<\tau(v)\le n$. At least $-L$ qualifies. By (12), $b(n)=\min(B_*,u(n))$. With $D(n)$ denoting the score (1) of $D$, zero if inactive, we have
+\[
+          \boxed{f_r(n)=\max\{D(n),\,1+T(n-d)+b(n)\}.}                      \tag{14}
+\]
+This covers both alternatives above. In particular, if $g=d$, the second term alone suffices. For $p\ge N$ the final quadratic then holds for all $n\ge p$ precisely when $p\ge\tau(C)$.
+
+\subt{Storage bound}
+
+Each side has at most $2^m$ labels. Thus $C\ge-4^g$ and $M_*\le2^g$. Since $C\le g^2$, at most $L+d^2+1$ positions suffice for $g=d$ and at most $L+d^2+2^h+1$ for $g=h$. In the first case every reachable stored level is reached once its witnessing row balances. In the second, the leading row itself reaches each stored level by the larger of its balancing point and $h+2(d^2+4^h)$. In both cases each position is at most
+\[
+              \max\{N,\ d+2(d^2+4^d)\}<2^{2d+4}.
+\]
+This proves Theorem B. The bounds concern the retained data. Constructing them can require far more work.
+
+\lean{\src{Packed}{one\_row\_formula} \quad \src{Storage}{capLevel\_upper} \quad \src{Storage}{level\_bits} \quad \src{Storage}{onset\_upper}}
+\linespread{1.0}\fontsize{10.95pt}{14.45pt}\selectfont
+\sect{10}{Checks, precedents and limits}
+
+The formal statement uses the edge count and chromatic number of Mathlib's simple graphs, with the convention of \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1011.lean}{Google DeepMind's Formal Conjectures}. For every pair of natural numbers the theorem \src{Answer}{description\_threshold} identifies the least forcing threshold with the output of the two arrays and leading row. The theorem \src{Main}{erdos\_1011} gives the full table version.
+
+\subt{Separate numerical checks}
+
+The companion Python programs use the NetworkX graph atlas and two methods for testing the color obstruction. Direct enumeration and one-sided transversal generation agree for $r=3$ through order 10 and $r=4$ through order 11. The latter method also gives $21,26,31$ at orders $11,12,13$ for $r=4$. For the two-order table, dualizing the joint exclusion sets gives the following counts. We use one representative per unlabeled core and ordered pairs of labeled families, without quotienting by automorphisms.
+
+\begin{center}\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
+\hline
+$r$ & $h$ & Cores & Minimal pairs & Signatures & $g$ & $C$\\ \hline
+3 & 1 & 2 & 16 & 5 & 1 & 1\\
+4 & 2 & 3 & 6 & 2 & 3 & 5\\
+5 & 5 & 4 & 14\,108 & 120 & 6 & 5\\ \hline
+\end{tabular*}
+\end{center}
+
+A signature records $m$, the two side sizes in sorted order and $c$. For $r=5$ the contributing core is a pentagon plus an isolated vertex. The best correction occurs with side sizes $6,11$. These computations are checks on known values, separate from the formal proof. See \href{https://erdosproblemaday.com/problem/1011}{Kitamura's four-color result} and \href{https://erdosproblemaday.com/submission/z9t6gu}{Bitmatico's five-color result}. No claim of a new value at six or seven colors is made.
+
+\subt{Comparison with earlier work}
+
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v22i3p9/pdf/}{Tyomkyn and Uzzell, Remark 4.6}, credit Simonovits with observing that an exact algorithm exists. \hen{}, Theorem 1 (8 December 2026), uses a finite list at all orders, with core chromatic number at least $k$. \Dav{}, Section 2, give an all-order list with an absolute cap of $5d$, smaller than our $7d$. Our theorem imposes exact core chromatic number and relative shrinkage simultaneously. Their \href{https://itsdavis.com/solved-conjectures/results/erdos-1011/covers/}{cover analysis} distinguishes separate hitting from compatibility, and their \href{https://itsdavis.com/solved-conjectures/results/erdos-1011/support/}{support argument} gives two eventual quadratics. We retain the imbalance penalty and derive the inverse (11) from a polynomial cutoff. \koch{}, Theorem 1 (12 December 2026), gives sharper specialized numerical results. These precedents preclude a claim to the first general algorithm.
+
+\subt{Authorship and reproducibility}
+
+OpenAI Codex agents developed the proofs, adapted the cited arguments, wrote the formalization and checked the calculations. The submitter supplied the model label GPT-6.3 Astra. No independent human review is claimed. The \href{https://github.com/Angais/erdos-lean/tree/main/notes/1011}{companion note} gives the build, axiom checks and kernel replay.
+
+\end{document}

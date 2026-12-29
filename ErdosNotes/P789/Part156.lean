@@ -1,0 +1,243 @@
+import ErdosNotes.P789.Input
+
+set_option maxRecDepth 8192
+set_option maxHeartbeats 0
+namespace Erdos789
+
+theorem v2147483636 : checked 30 2147483636 = true := by decide +kernel
+theorem v4294967274 : checked 31 4294967274 = true := by decide +kernel
+theorem v8589934550 : checked 32 8589934550 = true := by decide +kernel
+theorem v17179869102 : checked 33 17179869102 = true := by decide +kernel
+theorem v34359738206 : checked 34 34359738206 = true := by decide +kernel
+theorem v68719476414 : checked 35 68719476414 = true := by decide +kernel
+theorem v137438952830 : checked 36 137438952830 = true := by decide +kernel
+theorem v274877905662 : checked 37 274877905662 = true := by decide +kernel
+theorem v549755811326 : checked 38 549755811326 = true := by decide +kernel
+theorem v1099511622654 : checked 39 1099511622654 = true := by decide +kernel
+theorem v2199023245310 : checked 40 2199023245310 = true := by decide +kernel
+theorem v4398046490622 : checked 41 4398046490622 = true := by decide +kernel
+theorem v8796092981246 : checked 42 8796092981246 = true := by decide +kernel
+theorem v8796092981247 : checked 42 8796092981247 = true := by decide +kernel
+theorem v4398046490623 : checked 41 4398046490623 = true := join 41 4398046490623 (by decide +kernel) v8796092981246 v8796092981247
+theorem v2199023245311 : checked 40 2199023245311 = true := join 40 2199023245311 (by decide +kernel) v4398046490622 v4398046490623
+theorem v1099511622655 : checked 39 1099511622655 = true := join 39 1099511622655 (by decide +kernel) v2199023245310 v2199023245311
+theorem v549755811327 : checked 38 549755811327 = true := join 38 549755811327 (by decide +kernel) v1099511622654 v1099511622655
+theorem v274877905663 : checked 37 274877905663 = true := join 37 274877905663 (by decide +kernel) v549755811326 v549755811327
+theorem v137438952831 : checked 36 137438952831 = true := join 36 137438952831 (by decide +kernel) v274877905662 v274877905663
+theorem v68719476415 : checked 35 68719476415 = true := join 35 68719476415 (by decide +kernel) v137438952830 v137438952831
+theorem v34359738207 : checked 34 34359738207 = true := join 34 34359738207 (by decide +kernel) v68719476414 v68719476415
+theorem v17179869103 : checked 33 17179869103 = true := join 33 17179869103 (by decide +kernel) v34359738206 v34359738207
+theorem v8589934551 : checked 32 8589934551 = true := join 32 8589934551 (by decide +kernel) v17179869102 v17179869103
+theorem v4294967275 : checked 31 4294967275 = true := join 31 4294967275 (by decide +kernel) v8589934550 v8589934551
+theorem v2147483637 : checked 30 2147483637 = true := join 30 2147483637 (by decide +kernel) v4294967274 v4294967275
+theorem v1073741818 : checked 29 1073741818 = true := join 29 1073741818 (by decide +kernel) v2147483636 v2147483637
+theorem v4294967276 : checked 31 4294967276 = true := by decide +kernel
+theorem v8589934554 : checked 32 8589934554 = true := by decide +kernel
+theorem v17179869110 : checked 33 17179869110 = true := by decide +kernel
+theorem v34359738222 : checked 34 34359738222 = true := by decide +kernel
+theorem v68719476446 : checked 35 68719476446 = true := by decide +kernel
+theorem v137438952894 : checked 36 137438952894 = true := by decide +kernel
+theorem v274877905790 : checked 37 274877905790 = true := by decide +kernel
+theorem v549755811582 : checked 38 549755811582 = true := by decide +kernel
+theorem v1099511623166 : checked 39 1099511623166 = true := by decide +kernel
+theorem v2199023246334 : checked 40 2199023246334 = true := by decide +kernel
+theorem v2199023246335 : checked 40 2199023246335 = true := by decide +kernel
+theorem v1099511623167 : checked 39 1099511623167 = true := join 39 1099511623167 (by decide +kernel) v2199023246334 v2199023246335
+theorem v549755811583 : checked 38 549755811583 = true := join 38 549755811583 (by decide +kernel) v1099511623166 v1099511623167
+theorem v274877905791 : checked 37 274877905791 = true := join 37 274877905791 (by decide +kernel) v549755811582 v549755811583
+theorem v137438952895 : checked 36 137438952895 = true := join 36 137438952895 (by decide +kernel) v274877905790 v274877905791
+theorem v68719476447 : checked 35 68719476447 = true := join 35 68719476447 (by decide +kernel) v137438952894 v137438952895
+theorem v34359738223 : checked 34 34359738223 = true := join 34 34359738223 (by decide +kernel) v68719476446 v68719476447
+theorem v17179869111 : checked 33 17179869111 = true := join 33 17179869111 (by decide +kernel) v34359738222 v34359738223
+theorem v8589934555 : checked 32 8589934555 = true := join 32 8589934555 (by decide +kernel) v17179869110 v17179869111
+theorem v4294967277 : checked 31 4294967277 = true := join 31 4294967277 (by decide +kernel) v8589934554 v8589934555
+theorem v2147483638 : checked 30 2147483638 = true := join 30 2147483638 (by decide +kernel) v4294967276 v4294967277
+theorem v8589934556 : checked 32 8589934556 = true := by decide +kernel
+theorem v17179869114 : checked 33 17179869114 = true := by decide +kernel
+theorem v34359738230 : checked 34 34359738230 = true := by decide +kernel
+theorem v68719476462 : checked 35 68719476462 = true := by decide +kernel
+theorem v137438952926 : checked 36 137438952926 = true := by decide +kernel
+theorem v274877905854 : checked 37 274877905854 = true := by decide +kernel
+theorem v549755811710 : checked 38 549755811710 = true := by decide +kernel
+theorem v1099511623422 : checked 39 1099511623422 = true := by decide +kernel
+theorem v2199023246846 : checked 40 2199023246846 = true := by decide +kernel
+theorem v4398046493694 : checked 41 4398046493694 = true := by decide +kernel
+theorem v8796092987390 : checked 42 8796092987390 = true := by decide +kernel
+theorem v8796092987391 : checked 42 8796092987391 = true := by decide +kernel
+theorem v4398046493695 : checked 41 4398046493695 = true := join 41 4398046493695 (by decide +kernel) v8796092987390 v8796092987391
+theorem v2199023246847 : checked 40 2199023246847 = true := join 40 2199023246847 (by decide +kernel) v4398046493694 v4398046493695
+theorem v1099511623423 : checked 39 1099511623423 = true := join 39 1099511623423 (by decide +kernel) v2199023246846 v2199023246847
+theorem v549755811711 : checked 38 549755811711 = true := join 38 549755811711 (by decide +kernel) v1099511623422 v1099511623423
+theorem v274877905855 : checked 37 274877905855 = true := join 37 274877905855 (by decide +kernel) v549755811710 v549755811711
+theorem v137438952927 : checked 36 137438952927 = true := join 36 137438952927 (by decide +kernel) v274877905854 v274877905855
+theorem v68719476463 : checked 35 68719476463 = true := join 35 68719476463 (by decide +kernel) v137438952926 v137438952927
+theorem v34359738231 : checked 34 34359738231 = true := join 34 34359738231 (by decide +kernel) v68719476462 v68719476463
+theorem v17179869115 : checked 33 17179869115 = true := join 33 17179869115 (by decide +kernel) v34359738230 v34359738231
+theorem v8589934557 : checked 32 8589934557 = true := join 32 8589934557 (by decide +kernel) v17179869114 v17179869115
+theorem v4294967278 : checked 31 4294967278 = true := join 31 4294967278 (by decide +kernel) v8589934556 v8589934557
+theorem v17179869116 : checked 33 17179869116 = true := by decide +kernel
+theorem v34359738234 : checked 34 34359738234 = true := by decide +kernel
+theorem v68719476470 : checked 35 68719476470 = true := by decide +kernel
+theorem v137438952942 : checked 36 137438952942 = true := by decide +kernel
+theorem v274877905886 : checked 37 274877905886 = true := by decide +kernel
+theorem v549755811774 : checked 38 549755811774 = true := by decide +kernel
+theorem v1099511623550 : checked 39 1099511623550 = true := by decide +kernel
+theorem v1099511623551 : checked 39 1099511623551 = true := by decide +kernel
+theorem v549755811775 : checked 38 549755811775 = true := join 38 549755811775 (by decide +kernel) v1099511623550 v1099511623551
+theorem v274877905887 : checked 37 274877905887 = true := join 37 274877905887 (by decide +kernel) v549755811774 v549755811775
+theorem v137438952943 : checked 36 137438952943 = true := join 36 137438952943 (by decide +kernel) v274877905886 v274877905887
+theorem v68719476471 : checked 35 68719476471 = true := join 35 68719476471 (by decide +kernel) v137438952942 v137438952943
+theorem v34359738235 : checked 34 34359738235 = true := join 34 34359738235 (by decide +kernel) v68719476470 v68719476471
+theorem v17179869117 : checked 33 17179869117 = true := join 33 17179869117 (by decide +kernel) v34359738234 v34359738235
+theorem v8589934558 : checked 32 8589934558 = true := join 32 8589934558 (by decide +kernel) v17179869116 v17179869117
+theorem v34359738236 : checked 34 34359738236 = true := by decide +kernel
+theorem v68719476474 : checked 35 68719476474 = true := by decide +kernel
+theorem v137438952950 : checked 36 137438952950 = true := by decide +kernel
+theorem v274877905902 : checked 37 274877905902 = true := by decide +kernel
+theorem v549755811806 : checked 38 549755811806 = true := by decide +kernel
+theorem v1099511623614 : checked 39 1099511623614 = true := by decide +kernel
+theorem v2199023247230 : checked 40 2199023247230 = true := by decide +kernel
+theorem v4398046494462 : checked 41 4398046494462 = true := by decide +kernel
+theorem v8796092988926 : checked 42 8796092988926 = true := by decide +kernel
+theorem v17592185977854 : checked 43 17592185977854 = true := by decide +kernel
+theorem v35184371955710 : checked 44 35184371955710 = true := by decide +kernel
+theorem v35184371955711 : checked 44 35184371955711 = true := by decide +kernel
+theorem v17592185977855 : checked 43 17592185977855 = true := join 43 17592185977855 (by decide +kernel) v35184371955710 v35184371955711
+theorem v8796092988927 : checked 42 8796092988927 = true := join 42 8796092988927 (by decide +kernel) v17592185977854 v17592185977855
+theorem v4398046494463 : checked 41 4398046494463 = true := join 41 4398046494463 (by decide +kernel) v8796092988926 v8796092988927
+theorem v2199023247231 : checked 40 2199023247231 = true := join 40 2199023247231 (by decide +kernel) v4398046494462 v4398046494463
+theorem v1099511623615 : checked 39 1099511623615 = true := join 39 1099511623615 (by decide +kernel) v2199023247230 v2199023247231
+theorem v549755811807 : checked 38 549755811807 = true := join 38 549755811807 (by decide +kernel) v1099511623614 v1099511623615
+theorem v274877905903 : checked 37 274877905903 = true := join 37 274877905903 (by decide +kernel) v549755811806 v549755811807
+theorem v137438952951 : checked 36 137438952951 = true := join 36 137438952951 (by decide +kernel) v274877905902 v274877905903
+theorem v68719476475 : checked 35 68719476475 = true := join 35 68719476475 (by decide +kernel) v137438952950 v137438952951
+theorem v34359738237 : checked 34 34359738237 = true := join 34 34359738237 (by decide +kernel) v68719476474 v68719476475
+theorem v17179869118 : checked 33 17179869118 = true := join 33 17179869118 (by decide +kernel) v34359738236 v34359738237
+theorem v68719476476 : checked 35 68719476476 = true := by decide +kernel
+theorem v137438952954 : checked 36 137438952954 = true := by decide +kernel
+theorem v274877905910 : checked 37 274877905910 = true := by decide +kernel
+theorem v549755811822 : checked 38 549755811822 = true := by decide +kernel
+theorem v1099511623646 : checked 39 1099511623646 = true := by decide +kernel
+theorem v2199023247294 : checked 40 2199023247294 = true := by decide +kernel
+theorem v4398046494590 : checked 41 4398046494590 = true := by decide +kernel
+theorem v4398046494591 : checked 41 4398046494591 = true := by decide +kernel
+theorem v2199023247295 : checked 40 2199023247295 = true := join 40 2199023247295 (by decide +kernel) v4398046494590 v4398046494591
+theorem v1099511623647 : checked 39 1099511623647 = true := join 39 1099511623647 (by decide +kernel) v2199023247294 v2199023247295
+theorem v549755811823 : checked 38 549755811823 = true := join 38 549755811823 (by decide +kernel) v1099511623646 v1099511623647
+theorem v274877905911 : checked 37 274877905911 = true := join 37 274877905911 (by decide +kernel) v549755811822 v549755811823
+theorem v137438952955 : checked 36 137438952955 = true := join 36 137438952955 (by decide +kernel) v274877905910 v274877905911
+theorem v68719476477 : checked 35 68719476477 = true := join 35 68719476477 (by decide +kernel) v137438952954 v137438952955
+theorem v34359738238 : checked 34 34359738238 = true := join 34 34359738238 (by decide +kernel) v68719476476 v68719476477
+theorem v137438952956 : checked 36 137438952956 = true := by decide +kernel
+theorem v274877905914 : checked 37 274877905914 = true := by decide +kernel
+theorem v549755811830 : checked 38 549755811830 = true := by decide +kernel
+theorem v1099511623662 : checked 39 1099511623662 = true := by decide +kernel
+theorem v2199023247326 : checked 40 2199023247326 = true := by decide +kernel
+theorem v4398046494654 : checked 41 4398046494654 = true := by decide +kernel
+theorem v8796092989310 : checked 42 8796092989310 = true := by decide +kernel
+theorem v17592185978622 : checked 43 17592185978622 = true := by decide +kernel
+theorem v17592185978623 : checked 43 17592185978623 = true := by decide +kernel
+theorem v8796092989311 : checked 42 8796092989311 = true := join 42 8796092989311 (by decide +kernel) v17592185978622 v17592185978623
+theorem v4398046494655 : checked 41 4398046494655 = true := join 41 4398046494655 (by decide +kernel) v8796092989310 v8796092989311
+theorem v2199023247327 : checked 40 2199023247327 = true := join 40 2199023247327 (by decide +kernel) v4398046494654 v4398046494655
+theorem v1099511623663 : checked 39 1099511623663 = true := join 39 1099511623663 (by decide +kernel) v2199023247326 v2199023247327
+theorem v549755811831 : checked 38 549755811831 = true := join 38 549755811831 (by decide +kernel) v1099511623662 v1099511623663
+theorem v274877905915 : checked 37 274877905915 = true := join 37 274877905915 (by decide +kernel) v549755811830 v549755811831
+theorem v137438952957 : checked 36 137438952957 = true := join 36 137438952957 (by decide +kernel) v274877905914 v274877905915
+theorem v68719476478 : checked 35 68719476478 = true := join 35 68719476478 (by decide +kernel) v137438952956 v137438952957
+theorem v274877905916 : checked 37 274877905916 = true := by decide +kernel
+theorem v549755811834 : checked 38 549755811834 = true := by decide +kernel
+theorem v1099511623670 : checked 39 1099511623670 = true := by decide +kernel
+theorem v2199023247342 : checked 40 2199023247342 = true := by decide +kernel
+theorem v4398046494686 : checked 41 4398046494686 = true := by decide +kernel
+theorem v4398046494687 : checked 41 4398046494687 = true := by decide +kernel
+theorem v2199023247343 : checked 40 2199023247343 = true := join 40 2199023247343 (by decide +kernel) v4398046494686 v4398046494687
+theorem v1099511623671 : checked 39 1099511623671 = true := join 39 1099511623671 (by decide +kernel) v2199023247342 v2199023247343
+theorem v549755811835 : checked 38 549755811835 = true := join 38 549755811835 (by decide +kernel) v1099511623670 v1099511623671
+theorem v274877905917 : checked 37 274877905917 = true := join 37 274877905917 (by decide +kernel) v549755811834 v549755811835
+theorem v137438952958 : checked 36 137438952958 = true := join 36 137438952958 (by decide +kernel) v274877905916 v274877905917
+theorem v549755811836 : checked 38 549755811836 = true := by decide +kernel
+theorem v1099511623674 : checked 39 1099511623674 = true := by decide +kernel
+theorem v2199023247350 : checked 40 2199023247350 = true := by decide +kernel
+theorem v4398046494702 : checked 41 4398046494702 = true := by decide +kernel
+theorem v8796092989406 : checked 42 8796092989406 = true := by decide +kernel
+theorem v8796092989407 : checked 42 8796092989407 = true := by decide +kernel
+theorem v4398046494703 : checked 41 4398046494703 = true := join 41 4398046494703 (by decide +kernel) v8796092989406 v8796092989407
+theorem v2199023247351 : checked 40 2199023247351 = true := join 40 2199023247351 (by decide +kernel) v4398046494702 v4398046494703
+theorem v1099511623675 : checked 39 1099511623675 = true := join 39 1099511623675 (by decide +kernel) v2199023247350 v2199023247351
+theorem v549755811837 : checked 38 549755811837 = true := join 38 549755811837 (by decide +kernel) v1099511623674 v1099511623675
+theorem v274877905918 : checked 37 274877905918 = true := join 37 274877905918 (by decide +kernel) v549755811836 v549755811837
+theorem v1099511623676 : checked 39 1099511623676 = true := by decide +kernel
+theorem v2199023247354 : checked 40 2199023247354 = true := by decide +kernel
+theorem v4398046494710 : checked 41 4398046494710 = true := by decide +kernel
+theorem v4398046494711 : checked 41 4398046494711 = true := by decide +kernel
+theorem v2199023247355 : checked 40 2199023247355 = true := join 40 2199023247355 (by decide +kernel) v4398046494710 v4398046494711
+theorem v1099511623677 : checked 39 1099511623677 = true := join 39 1099511623677 (by decide +kernel) v2199023247354 v2199023247355
+theorem v549755811838 : checked 38 549755811838 = true := join 38 549755811838 (by decide +kernel) v1099511623676 v1099511623677
+theorem v2199023247356 : checked 40 2199023247356 = true := by decide +kernel
+theorem v4398046494714 : checked 41 4398046494714 = true := by decide +kernel
+theorem v8796092989430 : checked 42 8796092989430 = true := by decide +kernel
+theorem v17592185978862 : checked 43 17592185978862 = true := by decide +kernel
+theorem v17592185978863 : checked 43 17592185978863 = true := by decide +kernel
+theorem v8796092989431 : checked 42 8796092989431 = true := join 42 8796092989431 (by decide +kernel) v17592185978862 v17592185978863
+theorem v4398046494715 : checked 41 4398046494715 = true := join 41 4398046494715 (by decide +kernel) v8796092989430 v8796092989431
+theorem v2199023247357 : checked 40 2199023247357 = true := join 40 2199023247357 (by decide +kernel) v4398046494714 v4398046494715
+theorem v1099511623678 : checked 39 1099511623678 = true := join 39 1099511623678 (by decide +kernel) v2199023247356 v2199023247357
+theorem v4398046494716 : checked 41 4398046494716 = true := by decide +kernel
+theorem v8796092989434 : checked 42 8796092989434 = true := by decide +kernel
+theorem v17592185978870 : checked 43 17592185978870 = true := by decide +kernel
+theorem v17592185978871 : checked 43 17592185978871 = true := by decide +kernel
+theorem v8796092989435 : checked 42 8796092989435 = true := join 42 8796092989435 (by decide +kernel) v17592185978870 v17592185978871
+theorem v4398046494717 : checked 41 4398046494717 = true := join 41 4398046494717 (by decide +kernel) v8796092989434 v8796092989435
+theorem v2199023247358 : checked 40 2199023247358 = true := join 40 2199023247358 (by decide +kernel) v4398046494716 v4398046494717
+theorem v8796092989436 : checked 42 8796092989436 = true := by decide +kernel
+theorem v8796092989437 : checked 42 8796092989437 = true := by decide +kernel
+theorem v4398046494718 : checked 41 4398046494718 = true := join 41 4398046494718 (by decide +kernel) v8796092989436 v8796092989437
+theorem v17592185978876 : checked 43 17592185978876 = true := by decide +kernel
+theorem v17592185978877 : checked 43 17592185978877 = true := by decide +kernel
+theorem v8796092989438 : checked 42 8796092989438 = true := join 42 8796092989438 (by decide +kernel) v17592185978876 v17592185978877
+theorem v17592185978878 : checked 43 17592185978878 = true := by decide +kernel
+theorem v70368743915516 : checked 45 70368743915516 = true := by decide +kernel
+theorem v140737487831034 : checked 46 140737487831034 = true := by decide +kernel
+theorem v281474975662070 : checked 47 281474975662070 = true := by decide +kernel
+theorem v281474975662071 : checked 47 281474975662071 = true := by decide +kernel
+theorem v140737487831035 : checked 46 140737487831035 = true := join 46 140737487831035 (by decide +kernel) v281474975662070 v281474975662071
+theorem v70368743915517 : checked 45 70368743915517 = true := join 45 70368743915517 (by decide +kernel) v140737487831034 v140737487831035
+theorem v35184371957758 : checked 44 35184371957758 = true := join 44 35184371957758 (by decide +kernel) v70368743915516 v70368743915517
+theorem v70368743915518 : checked 45 70368743915518 = true := by decide +kernel
+theorem v140737487831038 : checked 46 140737487831038 = true := by decide +kernel
+theorem v281474975662078 : checked 47 281474975662078 = true := by decide +kernel
+theorem v562949951324158 : checked 48 562949951324158 = true := by decide +kernel
+theorem v1125899902648318 : checked 49 1125899902648318 = true := by decide +kernel
+theorem v2251799805296638 : checked 50 2251799805296638 = true := by decide +kernel
+theorem v4503599610593278 : checked 51 4503599610593278 = true := by decide +kernel
+theorem v9007199221186558 : checked 52 9007199221186558 = true := by decide +kernel
+theorem v18014398442373118 : checked 53 18014398442373118 = true := by decide +kernel
+theorem v18014398442373119 : checked 53 18014398442373119 = true := by decide +kernel
+theorem v9007199221186559 : checked 52 9007199221186559 = true := join 52 9007199221186559 (by decide +kernel) v18014398442373118 v18014398442373119
+theorem v4503599610593279 : checked 51 4503599610593279 = true := join 51 4503599610593279 (by decide +kernel) v9007199221186558 v9007199221186559
+theorem v2251799805296639 : checked 50 2251799805296639 = true := join 50 2251799805296639 (by decide +kernel) v4503599610593278 v4503599610593279
+theorem v1125899902648319 : checked 49 1125899902648319 = true := join 49 1125899902648319 (by decide +kernel) v2251799805296638 v2251799805296639
+theorem v562949951324159 : checked 48 562949951324159 = true := join 48 562949951324159 (by decide +kernel) v1125899902648318 v1125899902648319
+theorem v281474975662079 : checked 47 281474975662079 = true := join 47 281474975662079 (by decide +kernel) v562949951324158 v562949951324159
+theorem v140737487831039 : checked 46 140737487831039 = true := join 46 140737487831039 (by decide +kernel) v281474975662078 v281474975662079
+theorem v70368743915519 : checked 45 70368743915519 = true := join 45 70368743915519 (by decide +kernel) v140737487831038 v140737487831039
+theorem v35184371957759 : checked 44 35184371957759 = true := join 44 35184371957759 (by decide +kernel) v70368743915518 v70368743915519
+theorem v17592185978879 : checked 43 17592185978879 = true := join 43 17592185978879 (by decide +kernel) v35184371957758 v35184371957759
+theorem v8796092989439 : checked 42 8796092989439 = true := join 42 8796092989439 (by decide +kernel) v17592185978878 v17592185978879
+theorem v4398046494719 : checked 41 4398046494719 = true := join 41 4398046494719 (by decide +kernel) v8796092989438 v8796092989439
+theorem v2199023247359 : checked 40 2199023247359 = true := join 40 2199023247359 (by decide +kernel) v4398046494718 v4398046494719
+theorem v1099511623679 : checked 39 1099511623679 = true := join 39 1099511623679 (by decide +kernel) v2199023247358 v2199023247359
+theorem v549755811839 : checked 38 549755811839 = true := join 38 549755811839 (by decide +kernel) v1099511623678 v1099511623679
+theorem v274877905919 : checked 37 274877905919 = true := join 37 274877905919 (by decide +kernel) v549755811838 v549755811839
+theorem v137438952959 : checked 36 137438952959 = true := join 36 137438952959 (by decide +kernel) v274877905918 v274877905919
+theorem v68719476479 : checked 35 68719476479 = true := join 35 68719476479 (by decide +kernel) v137438952958 v137438952959
+theorem v34359738239 : checked 34 34359738239 = true := join 34 34359738239 (by decide +kernel) v68719476478 v68719476479
+theorem v17179869119 : checked 33 17179869119 = true := join 33 17179869119 (by decide +kernel) v34359738238 v34359738239
+theorem v8589934559 : checked 32 8589934559 = true := join 32 8589934559 (by decide +kernel) v17179869118 v17179869119
+theorem v4294967279 : checked 31 4294967279 = true := join 31 4294967279 (by decide +kernel) v8589934558 v8589934559
+theorem v2147483639 : checked 30 2147483639 = true := join 30 2147483639 (by decide +kernel) v4294967278 v4294967279
+theorem v1073741819 : checked 29 1073741819 = true := join 29 1073741819 (by decide +kernel) v2147483638 v2147483639
+theorem v536870909 : checked 28 536870909 = true := join 28 536870909 (by decide +kernel) v1073741818 v1073741819
+
+end Erdos789

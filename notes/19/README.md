@@ -1,22 +1,22 @@
-# Erdős–Faber–Lovász for finite abelian translation families
+# Erdős–Faber–Lovász with abelian symmetries by line size
 
 **A partial result for [Erdős problem 19](https://erdosproblemaday.com/problem/19).** The theorem applies at every positive order under an explicit symmetry condition. The unrestricted problem remains open.
 
 ## Statements
 
-Let $A_0,\ldots,A_{n-1}$ be $n$ sets of size $n$, meeting pairwise in at most one vertex. Make each $A_i$ a clique and take the union of their edges. Write $I(v)$ for the set of indices of cliques containing $v$.
+For $n\ge1$, let $A_0,\ldots,A_{n-1}$ be $n$ sets of size $n$, meeting pairwise in at most one vertex. Make each $A_i$ a clique and take the union of their edges. Write $I(v)$ for the set of indices of cliques containing $v$.
 
-**Clique theorem.** Label the indices by the elements of a finite abelian group. Suppose that for each $v$ with $|I(v)|\ge 3$ and every group element $g$, some vertex $w$ has $I(w)=I(v)+g$. Then the chromatic number of the union is $n$. Vertices in just two cliques are unrestricted.
+**Clique theorem.** For each $k\ge3$ label the clique indices by a finite abelian group so that every translate of every incidence pattern $I(v)$ of size $k$ occurs as some $I(w)$. The group and the labeling may both depend on $k$. Then the chromatic number of the union is $n$. Vertices in just two cliques are unrestricted.
 
-In particular, for indices modulo $n$ it suffices to check the shift by one. This includes every configuration admitting a permutation of the vertices cycling the $n$ cliques. The hypothesis concerns the incidence patterns. The coloring need not respect the symmetry.
+In particular, if the indices are labeled modulo $n$ it suffices to check the shift by one. This includes every configuration admitting a permutation of the vertices cycling the $n$ cliques. The hypothesis concerns the incidence patterns. The coloring need not respect the symmetry.
 
-**Line theorem.** Let $F$ be a family of subsets of a finite abelian group $G$. Its members, called lines, have at least two points each. Assume linearity, meaning that two distinct lines meet in at most one point. A proper coloring of the lines separates every two distinct lines that meet. Join two points in the *point graph* when they are distinct and lie on a common line. Let $D$ be its maximum degree.
+**Line theorem.** Let $F$ be a family of subsets of a finite nonempty point set $X$. Its members, called lines, have at least two points each. Assume linearity, meaning that two distinct lines meet in at most one point. A proper coloring of the lines separates every two distinct lines that meet. Join two points in the *point graph* when they are distinct and lie on a common line. Let $D$ be its maximum degree and $F_k$ the family of lines of size $k$.
 
-Suppose all translates of each line containing at least three points belong to $F$. The two-point lines can be arbitrary. Then the line chromatic index satisfies the [Berge–Füredi bound](https://doi.org/10.5802/crmath.739)
+Suppose that for every $k\ge3$ there is an abelian group structure on $X$ under which $F_k$ is closed under translations. These group structures may be unrelated. The two-point lines can be arbitrary. Then the line chromatic index satisfies the [Berge–Füredi bound](https://doi.org/10.5802/crmath.739)
 
-$$\chi'(F)\le D+1\le |G|.$$
+$$\chi'(F)\le D+1\le |X|.$$
 
-**Variant.** Even if only some of the large translates are present, assume the family of all translates of all members of $F$ is linear. Write
+**Variant for incomplete orbits.** Fix a single abelian group $G$ on $X$. Even if only some of the large translates are present, assume the family of all translates of all members of $F$ is linear. Write
 
 $$B(F)=\bigcup_{L\in F}\{a-b:a,b\in L,\ a\ne b\}.$$
 
@@ -28,7 +28,7 @@ Then $\chi'(F)\le |B(F)|+1\le |G|$. When all lines are closed under translations
 
 [Further results on Erdős–Faber–Lovász conjecture](https://doi.org/10.1016/j.akcej.2019.03.003) proposes a method for configurations with at most $n/2$ shared vertices in every clique. That condition holds whenever every shared vertex belongs to at least three cliques, since each such vertex accounts for at least two other cliques. The mixed example below lies outside that condition. A [recent preprint of Murff and Arsiwalla](https://arxiv.org/abs/2612.39835) gives the Berge–Füredi bound for finite linear $k$-uniform hypergraphs with $k\ge4$ without requiring symmetry.
 
-We follow the orbit approach and allow mixed line sizes, arbitrary finite abelian groups and incomplete pair coverage. The key issue is that several orbits can each require one color more than their contribution to the point degree. We combine two projective-plane orbits with the larger plane's palette. We then absorb one matching of the two-point graph into the palette for all large lines. The proof uses no enumeration of designs or cutoff on the order.
+We follow the orbit approach and allow mixed line sizes, arbitrary finite abelian groups and incomplete pair coverage. The key issue is that several orbits can each require one color more than their contribution to the point degree. We combine two projective-plane orbits with the larger plane's palette. We then combine the different line sizes in decreasing order, reusing the existing colors on one matching at each step. The proof uses no enumeration of designs or cutoff on the order.
 
 ## Proof
 
@@ -36,11 +36,11 @@ We follow the orbit approach and allow mixed line sizes, arbitrary finite abelia
 
 Use the clique indices as points and the sets $I(v)$ of size at least two as lines. Two different vertices cannot give lines sharing two indices, since those two cliques would share an edge. In particular these lines identify their vertices uniquely. A proper line coloring with $n$ colors assigns distinct colors to the shared vertices in each clique. Extend this assignment independently to a bijection on each clique using the remaining colors on its private vertices. Conversely, every proper graph coloring restricts to a proper line coloring. A single clique forces at least $n$ colors.
 
-Write $F_0$ for the large lines, those of size at least three. By hypothesis $F_0$ is invariant under every translation. Its point graph has degree $D_0=|B(F_0)|$ at every point. Indeed, the neighbors of $x$ are exactly $x+B(F_0)$, since a line containing $a,b$ can be translated by $x-b$. Write $S_L=B(\{L\})$. Every translate of $L$ gives the same differences. Distinct orbits give disjoint sets of differences, because any two lines realizing the same nonzero difference have translates through both zero and that difference. These translates must coincide by linearity. Thus $D_0$ is the sum of $|S_L|$ over orbit representatives in $F_0$.
+Fix $k\ge3$. Work with $F_k$ in its own group. Its point graph has degree $D_k=|B(F_k)|$ at every point. Indeed, the neighbors of $x$ are exactly $x+B(F_k)$, since a line containing $a,b$ can be translated by $x-b$. Write $S_L=B(\{L\})$. Every translate of $L$ gives the same differences. Distinct orbits give disjoint sets of differences, because any two lines realizing the same nonzero difference have translates through both zero and that difference. These translates must coincide by linearity. Thus $D_k$ is the sum of $|S_L|$ over orbit representatives in $F_k$.
 
 ### 2. A single large orbit
 
-Fix a line $L$ of size $k\ge3$. If a nonzero translation fixes $L$, it fixes every translate of $L$. Two translates containing $x$ then also share the translated point, so they must coincide. One color suffices.
+Fix $L\in F_k$. If a nonzero translation fixes $L$, it fixes every translate of $L$. Two translates containing $x$ then also share the translated point, so they must coincide. One color suffices.
 
 Otherwise all translates have distinct indices. The $k(k-1)$ nonzero ordered differences are distinct. Indeed, if $a-b=c-d\ne0$, the translates $L-b$ and $L-d$ share zero and this difference. They agree, so $b=d$ and $a=c$. Two distinct translates meet exactly when their indices differ by a member of $S_L$. Their intersection graph is the Cayley graph with connection set $S_L$ and degree $s=k(k-1)$.
 
@@ -71,21 +71,21 @@ After finitely many exchanges choose for each $y$ a line $A_y$ of $P$ disjoint f
 
 Sharp transitivity colors each grid line exactly once. For a fixed color the column positions for distinct $m$ are distinct. A cross intersection would force $y\in m$ and $f(m)\in A_y$, which is impossible. A single row forces $q$ colors. This proves the exact bound and colors both exceptional orbits using $\max(|H|,|K|)$ colors.
 
-### 4. Adding arbitrary two-point lines
+### 4. Combining the different line sizes
 
-Use disjoint palettes across groups of large orbits. Each ordinary orbit costs at most its number of nonzero differences. Pair off exceptional orbits. A pair with plane sizes $p,q$ uses $\max(p,q)\le (p-1)+(q-1)$ colors. If one remains, it costs just one more than its number of differences. The large lines therefore admit a coloring with $D_0+1$ colors.
+First color $F_k$ for a fixed $k\ge3$. Use disjoint palettes across groups of orbits. Each ordinary orbit costs at most its number of nonzero differences. Pair off exceptional orbits. A pair with plane sizes $p,q$ uses $\max(p,q)\le (p-1)+(q-1)$ colors. If one remains, it costs just one more than its number of differences. Hence $F_k$ admits a coloring with $D_k+1$ colors.
 
-Let $d$ be the maximum degree of the simple graph formed by the two-point lines. By linearity these pairs supply edges disjoint from the point graph of $F_0$. Since the latter is regular, $D=D_0+d$. Give the pairs $d+1$ new colors by [Vizing's theorem](https://kostochk.web.illinois.edu/math581/viz4.pdf).
+Now process the sizes in **decreasing order**. Suppose the lines of size greater than $k$ already have a coloring with $r+1$ colors, where $r$ is their common point degree. For the empty family take $r=0$. Each point lies on at most $\lfloor r/k\rfloor$ of these old lines, because each contributes at least $k$ distinct neighbors. Thus an incoming line of size $k$ sees at most $k\lfloor r/k\rfloor\le r$ old colors at its points. At least one of the $r+1$ old colors remains available.
 
-The last new color forms a matching. Each point lies on at most $D_0/2$ large lines, because each such line accounts for at least two distinct neighbors. The endpoints of any edge of the matching therefore see at most $D_0$ large-line colors between them. Choose one missing large-line color for that edge. These choices are independent since the edges of the matching are disjoint. The total is at most $(D_0+1)+d=D+1$.
+Start $F_k$ with $D_k+1$ fresh colors. The last fresh color is a matching. Recolor each line in that matching with one available old color. These choices are independent since the lines are disjoint. The combined family now uses at most $r+D_k+1$ colors and has regular point degree $r+D_k$, since at each point the old and new lines contribute disjoint sets of neighbors by linearity. This proves the induction step.
 
-This last argument needs no group action. In any finite linear family, if the large lines have regular point degree $D_0$ and admit $D_0+1$ colors, arbitrary two-point lines preserve the Berge–Füredi bound. More generally, if $c$ colors suffice for the large lines and the endpoints of every graph edge together have fewer than $c$ large-line incidences, then $c+d$ colors suffice for the whole family.
+Finally the two-point lines form a simple graph of maximum degree $d$. Give it $d+1$ new colors by [Vizing's theorem](https://kostochk.web.illinois.edu/math581/viz4.pdf). The same matching argument with $k=2$ reuses old colors on the last color class. If the combined large lines have common point degree $r$, the full maximum degree is $D=r+d$. The total is at most $(r+1)+d=D+1$.
 
-For the variant, adjoin all translates of all lines. This leaves $B(F)$ unchanged. If this enlarged family is linear, apply the fully invariant case and restrict the coloring to the original family.
+The combination argument itself needs no symmetry. It suffices that each $F_k$ with $k\ge3$ has regular point degree $D_k$ and admits $D_k+1$ colors. For the variant, adjoin all translates of all lines. This leaves $B(F)$ unchanged. If this enlarged family is linear, apply the fully invariant case and restrict the coloring.
 
 ### 5. Alternative construction and savings under full invariance
 
-The formalization also gives a second construction when all lines are invariant as a family. This version directly coordinates the two-point graph with the last exceptional orbit.
+The formalization also gives a second construction when one common abelian group preserves the entire line family. This version directly coordinates the two-point graph with the last exceptional orbit.
 
 The two-point lines form a regular simple graph with degree $d$. Suppose one exceptional orbit on cosets of $H$ remains, with $|H|=q$. No two-point line can lie inside a coset, since its endpoints already share a plane line. Let $A$ be the set of differences realized by two-point lines. Thus $A=-A$, $A\cap H=\varnothing$ and $|A|=d$.
 
@@ -100,6 +100,10 @@ The result again costs at most $D+1$ colors in total. Pairing two exceptional or
 Take $G=\mathbb Z/7\mathbb Z\times\mathbb Z/13\mathbb Z$, a cyclic group of order 91. Use all translates of $\{0,1,3\}$ in every row of length 7 and of $\{0,1,3,9\}$ in every column of length 13. In each factor the nonzero ordered differences occur exactly once. Add all pairs differing in both coordinates as two-point lines.
 
 Every pair of points lies on exactly one line. Each point belongs to three triples, four quadruples and $6\cdot12=72$ pairs. Hence the corresponding clique has 79 shared vertices, more than half of 91. The plane orbits together use 13 colors and the two-point lines at most 73, giving **at most 86 colors for the lines**. The private vertices then extend a coloring to all 91 colors of the clique problem.
+
+**Why different labelings matter.** Modify just one row by swapping coordinates 0 and 1 in its triples, leaving the quadruples and pairs unchanged. This preserves linearity. The triples still have a cyclic symmetry after this relabeling, and the quadruples retain their original cyclic symmetry. The theorem gives a 91-coloring for the modified family.
+
+There is no common transitive symmetry of the two larger line sizes. Indeed, the components of the point graph of the triples are precisely the rows, and those of the quadruples are the columns. Every common automorphism must therefore permute the rows and apply a single permutation of columns to every row. Twelve rows have the same set of triples and the thirteenth has a different one. For example, the swap sends $\{1,2,4\}$ to $\{0,2,4\}$, which was absent. The unique different row must be fixed setwise, ruling out transitivity.
 
 ## A separate bound for two arbitrary projective planes
 
@@ -123,6 +127,9 @@ In row $y$ assign color $i-u(y)-5$ to line $i$, and in column $x$ assign color $
 
 | Result | Lean declaration |
 | --- | --- |
+| Different group structures for different multiplicities | `EFLConfig.erdos19_by_size` |
+| Degree bound with independent symmetries | `berge_furedi_abelian_by_size` |
+| Combining regular uniform subfamilies without a group hypothesis | `berge_furedi_by_size`, `absorb_matching` |
 | All cyclic orders and the relaxed incidence condition | `EFLConfig.erdos19_cyclic`, `EFLConfig.erdos19_cyclic_partial` |
 | All finite abelian groups | `EFLConfig.erdos19_abelian`, `EFLConfig.erdos19_abelian_partial` |
 | Equivalence with proper line coloring | `EFLConfig.chromatic_iff_lines` |
@@ -135,7 +142,7 @@ In row $y$ assign color $i-u(y)-5$ to line $i$, and in column $x$ assign color $
 | Projective plane products | `sharp_exact`, `translated_exact`, `product_upper`, `product_lower`, `fano_exact` |
 | Multigraph edge coloring | `vizing` |
 
-The [proof modules](../../ErdosNotes/P19) derive the required Cayley coloring and multigraph edge-coloring bounds in Lean. In particular, `edges_plane` takes a multigraph coloring theorem as an explicit input and `AllSizes.lean` supplies its proof `vizing`. The stronger `berge_furedi_partial` uses the matching proof in [Absorb.lean](../../ErdosNotes/P19/Absorb.lean). Neither the clique result nor the translation-family bounds assume a coloring conjecture.
+The [proof modules](../../ErdosNotes/P19) derive the required Cayley coloring and multigraph edge-coloring bounds in Lean. In particular, `edges_plane` takes a multigraph coloring theorem as an explicit input and `AllSizes.lean` supplies its proof `vizing`. The main result in [BySize.lean](../../ErdosNotes/P19/BySize.lean) combines the orbits using the matching proof in [Absorb.lean](../../ErdosNotes/P19/Absorb.lean). Neither the clique result nor the translation-family bounds assume a coloring conjecture.
 
 From the repository root, using the pinned Lean and Mathlib versions, run
 
