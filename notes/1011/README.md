@@ -1,13 +1,15 @@
 # Triangle thresholds from cores with two fewer colors
 
-**Angaisb_ · 29 December 2026** · [Paper with proof and references](paper.pdf) · [Lean statement](../../Erdos1011/Answer.lean) · [Problem 1011](https://erdosproblemaday.com/problem/1011)
+**Angaisb_ · 29 December 2026** · [Paper with proof and references](paper.pdf) · [Screening addendum](Screening.md) · [Lean statement](../../Erdos1011/Compact.lean) · [Problem 1011](https://erdosproblemaday.com/problem/1011)
 
 For every pair of natural numbers $r,n$, the following formula computes the least number of edges forcing a triangle in a graph on $n$ vertices of chromatic number at least $r$. The precomputation depends on $r$ alone. The result is an all-order structural reduction. Earlier all-order algorithms exist. The formulas can be prohibitively expensive to evaluate and we leave the numerical evaluation of the general coefficients open.
 
 ```lean
-theorem description_threshold (r n : ℕ) :
-    IsLeast (thresholds r n) ((describe r).read n)
+theorem compact_threshold (r n : ℕ) :
+    IsLeast (thresholds r n) ((compact r).read n)
 ```
+
+The [addendum](Screening.md) proves that the family sizes can be limited before enumeration and that every retained first order lies below an explicit bound. [Answer.lean](../../Erdos1011/Answer.lean) contains the original two-array theorem `description_threshold` from the paper.
 
 The [definition of thresholds](../../Erdos1011/Threshold.lean) is the one in [Google DeepMind's Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1011.lean). The file [Main.lean](../../Erdos1011/Main.lean) also proves the statement with the original theorem and answer names using the longer, uncompressed finite maximum. Both versions take all $r,n$ without hypotheses.
 
@@ -61,19 +63,21 @@ lake env lean --run notes/1011/Replay.lean
 lake env lean notes/1011/Examples.lean
 ```
 
-The root module [Erdos1011.lean](../../Erdos1011.lean) prints axiom dependencies. The main and auxiliary checks use only `propext`, `Classical.choice` and `Quot.sound`. [Replay.lean](Replay.lean) loads only the external imports as background and then replays all 1,089 declarations from the 43 project modules in the Lean kernel. The project has no dependency on the Python calculations, external graph lists or another project's proof of the threshold formula. [Examples.lean](Examples.lean) runs small examples and prints key theorem types.
+The root module [Erdos1011.lean](../../Erdos1011.lean) prints axiom dependencies. The main and auxiliary checks use only `propext`, `Classical.choice` and `Quot.sound`. [Replay.lean](Replay.lean) loads only the external imports as background and then replays all 1,248 declarations from the 53 project modules, including the addendum in the Lean kernel. The project has no dependency on the Python calculations, external graph lists or another project's proof of the threshold formula. [Examples.lean](Examples.lean) runs small examples and prints key theorem types.
 
-The optional numerical checks use Python 3.10 or later. The first two scripts use NetworkX. Run with assertions enabled.
+The optional numerical checks use Python 3.10 or later. The first two scripts and the last use NetworkX. Run with assertions enabled.
 
 ```sh
 python3 notes/1011/check.py --direct --long
 python3 notes/1011/dualize.py
 python3 notes/1011/inverse.py
+python3 notes/1011/screencheck.py
 ```
 
 * [check.py](check.py) compares a direct color test and a completed-graph coloring test on 1,950 small instances. Direct and minimal-family computations agree through order 10 at three colors and 11 at four colors. The direct four-color test examines 954,515 pairs after filtering by the separate rainbow conditions. The longer minimal-family run gives $21,26,31$ for four colors at orders $11,12,13$.
 * [dualize.py](dualize.py) constructs maximal compatible choices of labels at each color, combines them, and generates the minimal transversals of the complementary exclusion sets. At five colors, among the four unlabeled cores of orders 5 and 6 only the pentagon with an isolated vertex contributes. Its 14,108 ordered minimal pairs give 120 signatures after sorting the side sizes and retaining the core order and correction. The best correction is 5, with side sizes 6 and 11.
 * [inverse.py](inverse.py) checks 57,600 synthetic level queries against direct integer maximization. It tests the arithmetic of the inverse, including rounding and negative corrections. The synthetic rows need not be realizable graphs.
+* [screencheck.py](screencheck.py) tests the new preselection of cores against the same enumerator with all cores. At five colors, all 120 numerical signatures survive and both maxima agree from order 186 through 1,822.
 
 ## Scope, sources and credit
 

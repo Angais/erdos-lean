@@ -8,6 +8,10 @@ output of these commands, the external Python programs or an oracle.
 
 open Erdos1011
 
+#check compact_threshold
+#check compact_time_limit
+#check compact_final
+#check rainbow_shift
 #check description_threshold
 #check threshold_linear
 #check start_iff
@@ -31,3 +35,9 @@ open Erdos1011
 #eval (List.range 10).map (describe 3).read
 #eval (chooseBest {⟨3,11,20,5,3⟩,⟨3,11,20,4,4⟩}).correction
 #eval (List.range 4).map (fun i => (Entry.mk 3 11 20 5 3).eval 4 (11+i))
+
+#eval (List.range 10).map (compact 3).read
+#eval (cores 4 2).card
+#eval (cores 4 3).card
+#eval (List.range 4).map (fun i => familyCap 4 i)
+#eval horizon 4 3

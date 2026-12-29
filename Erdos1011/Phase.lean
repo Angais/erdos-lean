@@ -36,7 +36,7 @@ theorem phase_large (hr : 3 ≤ r) (hn : phase r ≤ n) : 11*d r ≤ n := by
 namespace CoreBound
 open scoped Classical
 
-private theorem cover_bound {V : Type} [Fintype V] (F : SimpleGraph V) (A : Finset V)
+theorem cover_bound {V : Type} [Fintype V] (F : SimpleGraph V) (A : Finset V)
     (ha : Stable F A) : F.edgeSet.ncard + Fintype.card V*A.card ≤ (Fintype.card V)^2 := by
   let B := univ \ A
   have hdis : Disjoint A B := disjoint_sdiff_self_right
