@@ -1,6 +1,6 @@
 # Exact gaps for reciprocal subsums on a bounded interval
 
-A partial result on [Erdős problem 312](https://www.erdosproblems.com/312). For a finite multiset $A$ of **positive integers**, write
+A partial result on [Erdős problem 312](https://www.erdosproblems.com/312), posed by [Erdős and Graham, p. 40](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=36). For a finite multiset $A$ of **positive integers**, write
 
 $$
  M(A)=\sum_{d\in A}\frac1d,\qquad
@@ -109,6 +109,8 @@ Take one $2$, two $3$s and $j$ copies of $5$, denoting this multiset by $C_j$. T
 | $2$ | $47/30$ | $9/10$ |
 | $4$ | $59/30$ | $14/15$ |
 
+The last multiset already appears in [Erdős and Graham, p. 41](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=37) as a counterexample to a partition statement. Its first three truncations here omit four, three and two copies of $5$, respectively.
+
 For $1\le K\le59/30$ the minimum of $b(C_j)+\max(0,K-M(C_j))$ over these four rows is $T(K)$. The rational-tail construction in the criterion defeats any larger threshold at arbitrarily large cardinality. This gives the table of exact errors.
 
 ### Sharp exponential coefficient
@@ -128,7 +130,7 @@ $$
 
 ## Relation to previous work
 
-The compression of repeated unit fractions is used in [Samuel Korsky, *Approximating 1 by Sums of Unit Fractions*](https://arxiv.org/abs/2607.04157v2). Korsky obtains a stretched exponential bound for large $K$, with a further claimed improvement in [*An improved exponent for Erdős–Graham problem 312*](https://itsdavis.com/solved-conjectures/results/erdos-312-unit-fractions/prime-spectrum/). The present result concerns exact values and the shape of the optimal error on bounded intervals. [David Balsa's finite tables](https://erdosproblemaday.com/submission/gzthce) impose simultaneous bounds on denominator and multiplicity. Here those bounds appear only inside a proved reduction. Both the conclusion and the sharpness examples allow unbounded cardinality.
+The compression of repeated unit fractions is used in [Samuel Korsky, *Approximating 1 by Sums of Unit Fractions*](https://arxiv.org/abs/2607.04157v2). Korsky obtains a stretched exponential bound for large $K$, with a further claimed improvement by [Cinna Davis](https://itsdavis.com/) in [*An improved exponent for Erdős–Graham problem 312*](https://itsdavis.com/solved-conjectures/results/erdos-312-unit-fractions/prime-spectrum/). The present result concerns exact values and the shape of the optimal error on bounded intervals. [David Balsa's finite tables](https://erdosproblemaday.com/submission/gzthce) impose simultaneous bounds on denominator and multiplicity. Here those bounds appear only inside a proved reduction. Both the conclusion and the sharpness examples allow unbounded cardinality.
 
 ## Verification
 

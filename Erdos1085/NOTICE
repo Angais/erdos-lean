@@ -1,0 +1,31 @@
+Erdős Problem 1085
+=================
+
+This formalization extends Fernando Moreno Ruiz's work on a finite band
+of unit-distance maxima. The following six Lean modules are reproduced
+unchanged from his source tree at revision
+
+5b1e0759b69c69567188dbc48ae88612b1838ee4
+https://github.com/f3rnandomoreno/erdos-1085-unit-distances-finite-band/tree/5b1e0759b69c69567188dbc48ae88612b1838ee4/lean/Erdos1085
+
+    Defs.lean
+    Orthogonal.lean
+    Components.lean
+    UpperBound.lean
+    LowerBound.lean
+    Main.lean
+
+These files contain the original definitions, identities for counting
+pairs, geometric rank and sphere lemmas, component estimates and the
+construction in the first interval. Moreno Ruiz's MIT notice and source
+license are reproduced in LICENSE-MORENO. The definitions unitDistNum
+and f come from Google DeepMind's Formal Conjectures, with the original
+source and adaptations documented at the top of Defs.lean. See
+LICENSE-APACHE-2.0 for their Apache 2.0 license.
+
+The other modules contain additions developed for Angaisb_ using
+OpenAI Codex. Several proofs adapt arguments from the six modules,
+including matrix restrictions, deletion identities, the conversion
+between ordered and unordered pairs and the construction of unit
+vectors. The corresponding credit notices and original licenses are
+retained here. The proofs use Lean 4.36 and Mathlib 4.36.

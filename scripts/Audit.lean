@@ -14,7 +14,7 @@ run_cmd do
   let mut total : Nat := 0
   let mut modules : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
-    unless #[`ErdosNotes, `Erdos1183].contains mod.getRoot do continue
+    unless #[`ErdosNotes, `Erdos959, `Erdos1085, `Erdos1183].contains mod.getRoot do continue
     modules := modules + 1
     for decl in data.constants do
       unless decl.isTheorem do continue
