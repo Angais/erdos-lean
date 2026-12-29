@@ -7,7 +7,7 @@ revision 064100a8918e62900d24066f9c66a6976d8366bb, via Martini's Upstream.lean.
 /-
 Adapted from Nicolas Fernando Martini, erdos-1183-sublattice-bounds,
 Erdos1183/LowerBound.lean, Apache-2.0. See NOTICE and LICENSE.
-Changes by Angaisb_ with OpenAI Codex (GPT-6), December 2026.
+Changes by Angaisb_ with OpenAI Codex (GPT-6.3 Astra), December 2026.
 Inline the definitions and the needed bridge from Upstream.lean.
 Prove the sharpened coefficient 7/11 for trees with the new leaf test.
 Obtain a single colour containing all exact sizes up to any smaller linear coefficient.

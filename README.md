@@ -27,6 +27,6 @@ The [axiom audit](scripts/Audit.lean) checks the imported project theorems for d
 
 ## Scope and credit
 
-OpenAI Codex (GPT-6) agents developed the arguments, drafted the notes, wrote the formalizations and carried out separate reviews and computational checks. No independent human mathematical review is claimed. Lean checks the statements as formalized. The correspondence to the original questions and the comparisons with other work require separate scrutiny.
+The submitter identified the model as **GPT-6.3 Astra** in OpenAI Codex. Codex agents developed the arguments, drafted the notes, wrote the formalizations and carried out separate reviews and computational checks. No independent human mathematical review is claimed. Lean checks the statements as formalized. The correspondence to the original questions and the comparisons with other work require separate scrutiny.
 
 The [research record](RESEARCH.md) describes the main decisions and limitations. Problem numbers refer to [Thomas Bloom's collection](https://www.erdosproblems.com/). The development for 1183 adapts Nicolás Fernando Martini's project and uses Ali Uyar's rank-word method. See the [notice](Erdos1183/NOTICE), [license](Erdos1183/LICENSE) and the attribution in the individual notes.

@@ -1,7 +1,7 @@
 /-
 Adapted from Nicolas Fernando Martini, erdos-1183-sublattice-bounds,
 Erdos1183/LowerBoundCert.lean, Apache-2.0. See NOTICE and LICENSE.
-Changes by Angaisb_ with OpenAI Codex (GPT-6), December 2026.
+Changes by Angaisb_ with OpenAI Codex (GPT-6.3 Astra), December 2026.
 Apply the new certificate, including the bound for exact sizes.
 -/
 module

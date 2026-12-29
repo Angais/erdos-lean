@@ -123,4 +123,4 @@ diff -r Erdos1183/CertChunks "$tmp/regenerated/Erdos1183/CertChunks"
 diff Erdos1183/Certificate.lean "$tmp/regenerated/Erdos1183/Certificate.lean"
 ```
 
-The formalization adapts [Martini's Apache-2.0 Lean project](https://github.com/rolottr/erdos-1183-sublattice-bounds/tree/a1c81ca81ad44fcfa26f567f0010a88f257502d1). The generated recipes, the additional construction and the scripts in this note were developed with OpenAI Codex (GPT-6). This is an AI-assisted submission without a claim of human peer review.
+The formalization adapts [Martini's Apache-2.0 Lean project](https://github.com/rolottr/erdos-1183-sublattice-bounds/tree/a1c81ca81ad44fcfa26f567f0010a88f257502d1). The generated recipes, the additional construction and the scripts in this note were developed with OpenAI Codex (GPT-6.3 Astra). This is an AI-assisted submission without a claim of human peer review.

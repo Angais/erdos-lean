@@ -1,6 +1,6 @@
 /-
 A rank construction for problem 1183, using two distinguished blocks.
-Developed for Angaisb_ with OpenAI Codex (GPT-6), December 2026.
+Developed for Angaisb_ with OpenAI Codex (GPT-6.3 Astra), December 2026.
 -/
 module
 

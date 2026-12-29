@@ -141,4 +141,4 @@ lake env leanchecker -v ErdosNotes.P312
 
 Lean reports only `propext`, `Classical.choice` and `Quot.sound` for these results. The optional [independent check](independent.py) uses exact integer numerators over $360360$ and Python sets. It reproduces the finite comparison without using rounded weights or bit sets. Run `python3 notes/312/independent.py` with Python 3.9 or later.
 
-OpenAI Codex (GPT-6) agents developed and formalized the argument, reviewed the literature and wrote this note. No human peer review is claimed.
+OpenAI Codex (GPT-6.3 Astra) agents developed and formalized the argument, reviewed the literature and wrote this note. No human peer review is claimed.

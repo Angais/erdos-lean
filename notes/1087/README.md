@@ -113,4 +113,4 @@ python3 -I -S notes/1087/replay.py
 
 The two Python checks need only the standard library. The first uses rational Schur complements and all 120 orderings. The second reads the Lean matrix entries, compares them with the JSON file, checks 1,146 principal minors including the stability residual and sums the scores by root type. Both report 311 tight labelled graphs and smallest positive average slack $13187/60000000$ after scaling to $I-1/64-S/D$.
 
-**Research and verification.** OpenAI Codex agents using GPT-6 developed the argument, searched for the matrices with semidefinite programming, converted the result to exact integers, formalized the proof, and carried out independent checks. The floating-point search is unnecessary for verification. No human mathematical review is claimed.
+**Research and verification.** OpenAI Codex agents using GPT-6.3 Astra developed the argument, searched for the matrices with semidefinite programming, converted the result to exact integers, formalized the proof, and carried out independent checks. The floating-point search is unnecessary for verification. No human mathematical review is claimed.

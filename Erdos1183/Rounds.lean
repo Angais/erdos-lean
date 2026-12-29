@@ -1,7 +1,7 @@
 /-
 Adapted from Nicolas Fernando Martini, erdos-1183-sublattice-bounds,
 Erdos1183/Rounds.lean, Apache-2.0. See NOTICE and LICENSE.
-Changes by Angaisb_ with OpenAI Codex (GPT-6), December 2026.
+Changes by Angaisb_ with OpenAI Codex (GPT-6.3 Astra), December 2026.
 Charge one duplicate per round directly in the stopping test.
 Use the resulting 14/11 ratio per consumed coordinate and 72-bit masks.
 Split a full chain by colour at the terminal pool to reduce the additive constant.
